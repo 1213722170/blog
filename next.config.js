@@ -4,7 +4,7 @@ module.exports = {
   ...(process.env.NODE_ENV === 'development' && {
     async headers() {
       return [{
-        source: '/images/home-cover.:hash([a-f0-9]{12}).webp',
+        source: '/images/home-cover.:hash([a-f0-9]{12}).:format(avif|webp)',
         headers: [{key:'Cache-Control', value:'public, max-age=31536000, immutable'}]
       }]
     }

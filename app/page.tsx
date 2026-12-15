@@ -38,14 +38,19 @@ function Lettering({music = false}: {music?: boolean}) {
 }
 
 export default function Home() {
+  const cover = asset('/images/home-cover.8b95fc0ca88d.avif')
   return <main className="cover">
+    <link rel="preload" as="image" type="image/avif" href={cover} fetchPriority="high" />
     <svg width="0" height="0" aria-hidden="true" style={{position:'absolute'}}>
       <filter id="ink" colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
         <feConvolveMatrix order="3" kernelMatrix="0 -1 0 -1 10 -1 0 -1 0" divisor="6" preserveAlpha="true"/>
       </filter>
     </svg>
     <div className="scene">
-      <Image src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" priority unoptimized fetchPriority="high" />
+      <picture>
+        <source type="image/avif" srcSet={cover} />
+        <Image src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" loading="eager" unoptimized fetchPriority="high" />
+      </picture>
       <Portrait/>
       <Link href="/archives" aria-label="博文"><Lettering/><span>博文</span></Link>
       <Link href="/music" aria-label="音乐"><Lettering music/><span>音乐</span></Link>
