@@ -1,5 +1,6 @@
 ---
 title: Auto research
+category: 技术研究
 date: '2026-11-09'
 description: ''
 tags: []

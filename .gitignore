@@ -1,38 +1,7 @@
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
-
-# testing
-/coverage
-
-# Local recovery copies of removed gallery pictures
-/.gallery-trash/
-/.posts-trash/
-
-# next.js
-/.next/
-/.next-dev/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
+node_modules/
+.next*/
+out/
+out-preview/
 next-env.d.ts
+*.tsbuildinfo
+.env*

@@ -1,116 +1,55 @@
 # 刘澈的博客
 
-基于 Next.js 14、React、TypeScript 和 Tailwind CSS 的静态个人博客。以 Markdown 保存文章，采用纸面、墨色和青绿色的阅读界面。
+使用 Node.js 22。首次安装运行 `npm ci`，写作时运行 `npm run dev`，打开 http://localhost:3101 。新增文件后如果没有刷新，请重启开发服务。
 
-## 本地运行
+`npm run build` 生成静态站点 `out/`。用 HTTP 服务预览，不能直接双击 HTML。已保留原 GitHub Pages 工作流，默认部署路径是 /blog。推送到启用 Pages 的仓库 main 分支会触发部署。换仓库名时在 .github/workflows/deploy.yml 更新 NEXT_PUBLIC_BASE_PATH，使用独立域名根路径时留空。
 
-使用 Node.js 22：
+## 本地写作室
 
-~~~powershell
-npm.cmd ci
-npm.cmd run dev
-~~~
+Windows 双击 `启动写作室.cmd`，会启动缺少的本地服务并打开 http://127.0.0.1:3102/ 。使用期间保留启动窗口。也可以分别运行 `npm run studio` 和 `npm run dev`。写作室只监听本机，独立于博客静态导出。
 
-打开 http://localhost:3000。项目保留现有的本地写作页 /write；需要保存和上传图片时，另开终端运行：
+- 点「＋ 博文」或「＋ 音乐」，音乐可选「我的创作」和「收藏」。留空文件名会自动生成，首次保存后固定。左侧搜索并点击已有内容即可修改。
+- 「存为草稿」会隐藏该内容。「保存到博客」会写入本地 Markdown 并去掉草稿标记。Ctrl + S 保留当前状态，新内容默认存草稿。刷新博客查看，若仍未更新可重启开发服务。线上部署仍需单独推送。
+- 「预览」渲染 Markdown 正文，原始 HTML 请在本地博客查看。音频最大 100 MB，封面和插图每张最大 15 MB。上传立即写入 public，放弃编辑或存为草稿都不会移除这些文件。
+- 手动添加音乐时用 `essay: 随笔标题` 设置音乐文章标题。
 
-~~~powershell
-npm.cmd run write-server
-~~~
+## 发布音乐
 
-写作服务默认使用端口 4317。已存在文章的专题等额外 front matter 在保存时会保留。
+把音频放进 public/music，封面放进 public/images。用小写英文、数字和连字符命名文件。比如新建 music/sea-at-4am.md，文件名去掉扩展名就是作品编号。
 
-在写作页打开已有文章后，可点击「删除文章」。确认后文章会从本地列表移除，编辑器切换到新文章；原文备份保存在 `.posts-trash/`，配图保留。需要恢复时，将备份移回 `posts/` 并恢复原文件名。删除后重新部署，线上网站才会同步更新。
-
-## 页面
-
-- /：个人介绍、图片集入口、最近 6 篇文章。
-- /gallery/：喜欢的图片，支持瀑布流展示、放大预览和本地多图上传。
-- /topics/deep-learning/：保留旧专题地址与文章之间的阅读导航，不再作为导航栏目。
-- /archives/：按年份分组，可按标签和标题、简介搜索。
-- /posts/<slug>/：文章、章节目录、阅读进度、图片预览和专题上一篇 / 下一篇。
-- /about/、/friends/、/write/：保留原有页面。
-
-## 添加图片
-
-本地启动 `npm.cmd run dev` 和 `npm.cmd run write-server`，进入「图片」页点击「添加图片」，可一次选择多张，每张不超过 10 MB。图片会保存在项目的 `public/images/gallery/` 文件夹，刷新页面仍然保留；相同图片重复上传不会重复添加。
-
-也可以直接将 PNG、JPG、WebP、GIF 或 AVIF 文件放进该文件夹。上传的图片标题和时间保存在同目录的 `metadata.json`，直接放入的图片默认使用文件名作为标题。
-
-重新构建、部署博客后，图片会在公开网站展示。在线访客只能浏览；上传入口只出现在本地站点。
-
-在本地「图片」页，每张图片下方有「删除」按钮。删除后可点击提示栏中的「撤销删除」恢复最近移除的图片。原图暂存于项目根目录的 `.gallery-trash/`，不会被静态网站发布，也已排除在 Git 提交之外。删除后重新部署博客，线上图片集才会同步移除。
-
-## 写文章
-
-在 posts/ 新建 Markdown 文件，文件名就是文章 slug。重构没有修改已有文章的 slug。
-
-~~~markdown
+```yaml
 ---
-title: "文章标题"
-date: "2026-10-20"
-description: "文章简介"
-tags: ["深度学习", "笔记"]
-series: deep-learning
-seriesOrder: 11
+title: 凌晨四点的海
+artist: 刘澈
+date: "2026-12-14"
+cover: /images/sea.webp
+audio: /music/sea.mp3
+genre: [钢琴, 氛围]
 ---
 
-## 第一个章节
+在这里写作品介绍。支持 Markdown。
+```
 
-正文……
-~~~
+默认归入「我的创作」下的单曲。填写 `album: 专辑名` 会按专辑分组。收藏别人的作品时写上原艺人并添加 `collection: true`，歌曲会显示在「收藏」区。封面可以省略，音频必填。
 
-- 日期统一写为 YYYY-MM-DD；读取时兼容旧的单数字月日，缺失或无效日期会在构建时明确报错。
-- series 和 seriesOrder 可选；加入深度学习专题时，使用 deep-learning 和唯一的学习顺序数字。
-- draft: true 会将文章排除出公开列表和静态路由。
-- 标题会自动生成唯一锚点，目录从真实渲染的章节生成。
-- 阅读时间根据文字和图片数量估算。
-- 本地图片放在 public/images/posts/。Markdown 可使用 /images/posts/图片.png 或 图片.png。
-- 图片、音乐及其他 public 资源统一使用 lib/utils.ts 的 getAssetPath；内部页面使用 Next 的 Link，避免重复添加路径前缀。
-- 不要在文章或组件中硬编码 /blog 前缀。
+## 写笔记或创作手记
 
-## 构建与部署
+在 posts 下新建一个 Markdown 文件。文件名决定文章网址，发布后建议保持不变。
 
-~~~powershell
-npm.cmd test
-npm.cmd run build
-~~~
+```yaml
+---
+title: 写在录音之后
+date: "2026-12-14"
+description: 关于结尾的几秒留白
+tags: [录音, 钢琴]
+music: [sea-at-4am]
+---
 
-静态输出位于 out/，所有页面都使用目录式 URL（trailingSlash）。本地和 Vercel 默认从根路径 / 部署。
+这里是正文。
+```
 
-### GitHub Pages
+在 music 数组里可以填多个作品编号。关联后文章顶部自动显示播放器入口，作品详情自动列出相关文章。普通笔记省去 music，写上 `category: 学习笔记` 等自选分类即可。相同 series 的文章按 seriesOrder 组成系列目录。
 
-.github/workflows/deploy.yml 已配置：
+博文图片放在 public/images/posts 下，用 `![说明](/images/posts/example.png)` 引用。支持 GFM 表格、代码高亮和 KaTeX 数学公式。只使用自己信任的 Markdown 和 HTML。
 
-~~~text
-NEXT_PUBLIC_BASE_PATH=/blog
-NEXT_PUBLIC_SITE_URL=https://1213722170.github.io/blog
-~~~
-
-构建路径由 NEXT_PUBLIC_BASE_PATH 显式决定，服务端和浏览器保持一致，不再根据 NODE_ENV 或域名猜测。
-
-在 PowerShell 本地验证相同构建：
-
-~~~powershell
-$env:NEXT_PUBLIC_BASE_PATH = "/blog"
-$env:NEXT_PUBLIC_SITE_URL = "https://1213722170.github.io/blog"
-npm.cmd run build
-~~~
-
-### Vercel 或独立域名
-
-项目根目录设置为 my-blog，构建命令为 npm run build，输出目录为 out。NEXT_PUBLIC_BASE_PATH 留空；NEXT_PUBLIC_SITE_URL 设置为实际站点地址。
-
-不要复用 GitHub Pages 的 out 构建产物到根路径站点；各部署目标应带各自配置重新构建。
-
-## 修改外观与站点信息
-
-- lib/site.ts：名称、作者、描述及深度学习专题信息。
-- app/globals.css：纸面颜色、文字、排版、响应式和深浅主题。
-- components/Header.tsx：导航。
-- components/MusicPlayer.tsx：播放列表；默认收起，用户主动播放。
-
-原开场动画组件与资源仍保留在仓库中；新的全站布局不再自动播放开场、云朵和花瓣动画。
-
-## 验证
-
-npm test 检查日期有效性、真实时间排序、专题顺序、旧 slug 及根路径 / 子路径配置。npm run build 执行 Next 的生产编译、类型检查、lint 和静态导出。
+文章和作品都可以写 `draft: true` 隐藏。公开文章不能引用草稿作品。public 下的媒体文件会直接公开，草稿标记不会隐藏这些文件。

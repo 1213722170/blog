@@ -1,0 +1,73 @@
+*{box-sizing:border-box}
+:root{--ink:#253b35;--green:#26654f;--line:#dedfd7;--muted:#64736c;--paper:#fffefa;--serif:"Songti SC","SimSun",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;display:grid;grid-template-columns:280px minmax(0,1fr)}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;border:0;background:transparent}
+button,a,summary{cursor:pointer}
+button{padding:8px 14px;border-radius:8px;white-space:nowrap}
+button:hover,.on{background:#e1ebe2;color:var(--green)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:2px solid #68a889;outline-offset:2px}
+aside{background:#f2f3ed;border-right:1px solid var(--line);padding:26px 19px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:17px}
+header,.top,.bar,.new,#filters,.media,.media div{display:flex;align-items:center;gap:10px}
+header{font:bold 23px var(--serif);padding:5px 4px 15px}
+header i{width:28px;height:28px;border-radius:50%;background:linear-gradient(120deg,#a7c1aa 50%,#26493e 50%)}
+header span{font:14px "Microsoft YaHei";color:var(--muted);letter-spacing:3px;border-left:1px solid #bdc7bf;padding-left:12px}
+.new button,#draft,.media button,#choices button{border:1px solid #cad4cb}
+.new button{flex:1}
+#post,#save{background:var(--green);color:white;border:1px solid var(--green)}
+#post:hover,#save:hover{background:#184633}
+#filters{gap:0;justify-content:space-between}
+#filters button{font-size:13px;padding:4px 6px}
+#library{overflow:auto;flex:1}
+#library button{display:block;text-align:left;width:100%;padding:11px 10px;overflow:hidden;text-overflow:ellipsis}
+#library button.on{box-shadow:inset 3px 0 var(--green)}
+small,footer,summary,#status,aside a{color:var(--muted);font-size:13px}
+small{display:block;margin-top:3px}
+a{color:var(--green);text-underline-offset:4px}
+aside a{text-decoration:none;padding-left:8px}
+.top{padding:16px 4%;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fffefaf5;z-index:1}
+#status,.bar span{flex:1}
+#status.error{color:#a53f27}
+form{max-width:960px;margin:auto;padding:30px 6% 60px}
+fieldset{padding:0;margin:0;border:none;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+label{display:block;color:var(--muted);font-size:13px;margin-bottom:14px}
+input,select{background:#ffffffaa;color:var(--ink);width:100%;border:1px solid var(--line);border-radius:7px;padding:9px 12px;min-width:0;font-size:14px}
+label input,select{margin-top:5px;height:42px}
+#title{border:none;font:600 34px/1.4 var(--serif);background:none;padding:6px 0;margin-bottom:20px}
+#title:focus{outline:none;box-shadow:0 2px var(--green)}
+::placeholder{color:#89958e;font-weight:400}
+details{margin:2px 0 16px}
+details[open] summary{margin-bottom:12px}
+#choices button{margin:0 6px 6px 0;padding:4px 9px}
+.media{flex-wrap:wrap;margin-bottom:12px;gap:16px}
+.media div{flex-wrap:wrap}
+audio{width:min(300px,75vw);height:38px}
+#art{width:56px;height:56px;object-fit:cover;border-radius:6px}
+section{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.bar{background:#f5f6f1;border-bottom:1px solid var(--line);padding:8px;gap:3px;flex-wrap:wrap}
+.bar button{padding:5px 10px;font-size:13px}
+textarea,article{padding:22px;width:100%;display:block;min-height:340px;line-height:1.9;font-size:16px;overflow-wrap:anywhere}
+textarea{resize:vertical;field-sizing:content}
+textarea:focus{outline:none}
+section:focus-within{border-color:#89aa96}
+article img{max-width:100%}
+article pre{overflow:auto;background:#f5f6f1;padding:16px}
+article table{border-collapse:collapse;display:block;overflow:auto}
+article td,article th{border:1px solid var(--line);padding:5px}
+footer{margin-top:12px}
+footer span:last-child{display:block}
+@media(max-width:850px){
+ body{display:block}
+ aside{height:auto;position:static;gap:10px;padding:14px}
+ header{padding:0}
+ #library{flex:auto;max-height:135px}
+ .top{flex-wrap:wrap;padding:10px 4%;gap:6px}
+ #status{order:3;flex-basis:100%}
+ #kind{margin-right:auto}
+ form{padding:18px 4%}
+ .grid{gap:0 10px}
+ .bar button{padding:5px 7px}
+ #title{font-size:26px}
+}

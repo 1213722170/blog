@@ -1,5 +1,6 @@
 ---
 title: "一些gpt-image2提示词"
+category: 技术研究
 date: "2026-06-07"
 description: ""
 tags: []

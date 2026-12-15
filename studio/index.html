@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写作室 · 刘澈</title>
+<link rel="stylesheet" href="/katex.css"><link rel="stylesheet" href="/studio.css">
+<script defer src="/studio.js"></script>
+</head>
+<body>
+<aside>
+  <header><i></i>刘澈 <span>写作室</span></header>
+  <div class="new"><button id="post">＋ 博文</button><button id="song">＋ 音乐</button></div>
+  <input type="search" id="search" placeholder="搜索标题、艺人或文件名" aria-label="搜索内容">
+  <div id="filters"><button class="on">全部</button><button>博文</button><button>原创</button><button>收藏</button><button>草稿</button></div>
+  <div id="library"></div>
+  <a href="http://127.0.0.1:3101/" target="_blank" rel="noopener">查看本地博客 ↗</a>
+</aside>
+<main>
+  <div class="top">
+    <strong id="kind"></strong><span id="status" role="status"></span>
+    <button id="draft">存为草稿</button><button id="save">保存到博客</button>
+  </div>
+  <form autocomplete="off">
+    <input name="title" id="title" placeholder="写下标题" aria-label="标题">
+    <div class="grid">
+      <label>文件名 · 无需 .md<input name="id" placeholder="留空自动生成"></label>
+      <label>日期<input name="date" type="date"></label>
+    </div>
+    <fieldset id="posts">
+      <div class="grid">
+        <label>分类<input name="category" placeholder="生活杂记"></label>
+        <label>标签<input name="tags" placeholder="用逗号分隔"></label>
+      </div>
+      <label>简介<input name="description" placeholder="一句话介绍这篇文章"></label>
+      <details><summary>系列与关联音乐</summary>
+        <div class="grid">
+          <label>系列名称<input name="series"></label>
+          <label>系列序号<input name="seriesOrder" type="number"></label>
+        </div>
+        <label>音乐编号<input name="music" placeholder="下方点选，可关联多首"></label>
+        <div id="choices"></div>
+      </details>
+    </fieldset>
+    <fieldset id="music" hidden>
+      <div class="grid">
+        <label>归属<select name="collection"><option value="no">我的创作</option><option value="yes">收藏</option></select></label>
+        <label>艺人<input name="artist" placeholder="刘澈"></label>
+        <label>专辑<input name="album" placeholder="留空即为单曲"></label>
+        <label>曲风<input name="genre" placeholder="钢琴，氛围"></label>
+      </div>
+      <div class="media">
+        <div><img id="art" hidden alt="封面"><button data-pick="cover">上传封面</button></div>
+        <div><button data-pick="audio">上传音频</button><audio id="listen" controls hidden preload="metadata"></audio></div>
+      </div>
+      <details><summary>媒体路径</summary>
+        <label>音频<input name="audio" placeholder="/music/sea.mp3"></label>
+        <label>封面<input name="cover" placeholder="/images/sea.jpg"></label>
+      </details>
+      <label>随笔标题<input name="essay" placeholder="写下这首歌背后的故事"></label>
+    </fieldset>
+    <section>
+      <div class="bar">
+        <button id="write" class="on">写作</button><button id="preview">预览</button>
+        <span></span>
+        <button id="indent" title="当前段落或选中段落首行缩进两个汉字，再次点击取消">首行缩进</button>
+        <button data-mark="## " title="二级标题">H2</button><button data-mark="**" title="加粗"><b>B</b></button>
+        <button data-mark="> " title="引用">引用</button><button data-pick="image">插图</button>
+      </div>
+      <textarea name="body" placeholder="从这里开始写作，支持 Markdown…" aria-label="正文"></textarea>
+      <article hidden></article>
+    </section>
+    <footer><span id="count"></span> · Ctrl + S 保存当前状态<span>仅保存到本机，不会推送到线上。上传的媒体会进入公开目录。</span></footer>
+  </form>
+</main>
+<input type="file" id="picker" hidden>
+</body></html>
