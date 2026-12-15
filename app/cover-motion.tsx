@@ -223,6 +223,7 @@ export default function CoverMotion(){
     function wake(){
       if(!frame){last=performance.now();frame=requestAnimationFrame(draw)}
     }
+    const isNight=(a:HTMLAnchorElement)=>/^\/(friends\/)?music(\/|$)/.test(route(a))
     function light(a:HTMLAnchorElement|null){
       if(start||reduced.matches||hovered===a) return
       hovered?.removeAttribute('data-lit')
@@ -233,7 +234,7 @@ export default function CoverMotion(){
       target=a
       cover=a.matches('.scene a')
       destination=route(a)+a.search+a.hash
-      music=route(a).startsWith('/music')
+      music=isNight(a)
       measure()
       wake()
     }
@@ -249,7 +250,7 @@ export default function CoverMotion(){
       if(!a||a.target||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||reduced.matches||e.defaultPrevented) return
       if(!a.matches('.scene a')){
         const sheet=document.querySelector('.sheet')
-        if(!sheet || sheet.matches('.night')===route(a).startsWith('/music')) return
+        if(!sheet || sheet.matches('.night')===isNight(a)) return
       }
       if(reveal) reset()
       e.preventDefault()
