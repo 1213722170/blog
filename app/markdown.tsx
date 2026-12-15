@@ -1,4 +1,6 @@
 import Markdown from 'react-markdown'
+import 'katex/dist/katex.min.css'
+import 'highlight.js/styles/github.css'
 import gfm from 'remark-gfm'
 import math from 'remark-math'
 import katex from 'rehype-katex'

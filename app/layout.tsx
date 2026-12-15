@@ -1,6 +1,4 @@
 import './style.css'
-import 'katex/dist/katex.min.css'
-import 'highlight.js/styles/github.css'
 import { tracks } from './library'
 import Player from './player'
 import CoverMotion from './cover-motion'

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import {asset} from './model'
 import './cover.css'
 
@@ -43,7 +44,7 @@ export default function Home() {
       </filter>
     </svg>
     <div className="scene">
-      <img src={asset('/images/home-cover.png')} alt="丰川祥子" fetchPriority="high" />
+      <Image src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" priority unoptimized fetchPriority="high" />
       <Link href="/archives" aria-label="博文"><Lettering/><span>博文</span></Link>
       <Link href="/music" aria-label="音乐"><Lettering music/><span>音乐</span></Link>
     </div>

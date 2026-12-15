@@ -1,5 +1,18 @@
 import {spawn} from 'node:child_process'
 import {connect} from 'node:net'
+import {setTimeout as delay} from 'node:timers/promises'
+
+// Compile the landing page while the writer opens, before the first visit.
+async function warmHome(){
+  for(let i=0;i<40;i++){
+    if(await listening(3101)){
+      const response=await fetch('http://127.0.0.1:3101/',{signal:AbortSignal.timeout(60000)})
+      await response.arrayBuffer()
+      return
+    }
+    await delay(250)
+  }
+}
 
 function listening(port){
   return new Promise(resolve=>{
@@ -11,6 +24,7 @@ function listening(port){
 if(!await listening(3102)) await import('./server.mjs')
 if(!await listening(3101)){
   spawn(process.execPath,['node_modules/next/dist/bin/next','dev','-p','3101','--hostname','127.0.0.1'],{stdio:'inherit'})
+  warmHome().catch(()=>console.warn('首页预加载未完成，首次访问时将编译。'))
 }
 const url='http://127.0.0.1:3102/'
 const response=await fetch(url+'api/list',{signal:AbortSignal.timeout(5000)})
