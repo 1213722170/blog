@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import {asset} from './model'
+import Portrait from './portrait'
 import './cover.css'
 
 // Coordinates follow the lettering on the 1672 × 941 cover.
@@ -45,6 +46,7 @@ export default function Home() {
     </svg>
     <div className="scene">
       <Image src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" priority unoptimized fetchPriority="high" />
+      <Portrait/>
       <Link href="/archives" aria-label="博文"><Lettering/><span>博文</span></Link>
       <Link href="/music" aria-label="音乐"><Lettering music/><span>音乐</span></Link>
     </div>
