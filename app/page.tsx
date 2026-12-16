@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import Image from 'next/image'
 import {asset} from './model'
 import Portrait from './portrait'
 import './cover.css'
@@ -49,11 +48,11 @@ export default function Home() {
     <div className="scene">
       <picture>
         <source type="image/avif" srcSet={cover} />
-        <Image src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" loading="eager" unoptimized fetchPriority="high" />
+        <img src={asset('/images/home-cover.d3d324302b1d.webp')} width={1672} height={941} alt="丰川祥子" loading="eager" fetchPriority="high" />
       </picture>
       <Portrait/>
-      <Link href="/archives" aria-label="博文"><Lettering/><span>博文</span></Link>
-      <Link href="/music" aria-label="音乐"><Lettering music/><span>音乐</span></Link>
+      <Link href="/archives" prefetch={false} aria-label="博文"><Lettering/><span>博文</span></Link>
+      <Link href="/music" prefetch={false} aria-label="音乐"><Lettering music/><span>音乐</span></Link>
     </div>
   </main>
 }

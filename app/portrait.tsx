@@ -217,10 +217,15 @@ export default function Portrait(){
     }
     function sync(){
       cancelAnimationFrame(frame)
-      if(document.hidden || reduced.matches || !image.naturalWidth){
+      if(document.hidden || reduced.matches || !image.complete || !image.naturalWidth){
         canvas.style.visibility='hidden'
         return
       }
+      // Give the static cover a paint before compiling shaders and uploading the texture.
+      if(model) frame=requestAnimationFrame(animate)
+      else frame=requestAnimationFrame(()=>{frame=requestAnimationFrame(start)})
+    }
+    function start(){
       if(!model){
         const gl=canvas.getContext('webgl',{alpha:false,antialias:false,depth:false})
         if(!gl || gl.isContextLost()) return

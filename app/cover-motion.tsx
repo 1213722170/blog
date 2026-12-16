@@ -234,6 +234,7 @@ export default function CoverMotion(){
       target=a
       cover=a.matches('.scene a')
       destination=route(a)+a.search+a.hash
+      if(cover) router.prefetch(destination)
       music=isNight(a)
       measure()
       wake()
