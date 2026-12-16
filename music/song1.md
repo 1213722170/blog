@@ -5,7 +5,7 @@ artist: millonmiss
 genre:
   - classic
 essay: 《魔王》
-audio: /music/4316b81fd361425b725ae2dc94b006c144ac12e5b051faa907ed3694de9068b3.wav
+audio: /music/4987c8443a12ffe6a8f13081d735f4cb52d1f309dfc912953cff3ba8fc4d07c8.wav
 collection: false
 cover: /images/469d0871089547e8db4003945578d9c2dfbaeca7580f3551680d63380fbfc4fb.png
 ---
