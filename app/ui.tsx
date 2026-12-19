@@ -1,19 +1,26 @@
 import Link from 'next/link'
-import {SongLink,PlayIcon} from './player'
-import {asset,type Track,type Entry} from './model'
+import Theme from './theme'
+import { SongLink, PlayIcon } from './player'
+import { asset, type Track, type Entry } from './model'
 
-export function Shell({night=false,friends=false,children}:{night?:boolean,friends?:boolean,children:React.ReactNode}) {
-  return <div className={night?'sheet night':'sheet journal'}>
-    <header>
+type ShellProps = { night?: boolean, friends?: boolean }
+
+export function Shell({ night = false, friends = false, children }: React.PropsWithChildren<ShellProps>) {
+  return <div className={night ? 'sheet night' : 'sheet journal'}>
+    <header className="siteHeader">
       <Link href="/" className="brand" aria-label="刘澈 · 首页"><i/> 刘澈</Link>
-      <nav><Link href="/archives" aria-current={!friends && !night?'page':undefined}>博文</Link>
+      <nav aria-label="主导航">
+        <Link href="/archives" aria-current={!friends && !night?'page':undefined}>博文</Link>
         <Link href="/music" aria-current={!friends && night?'page':undefined}>音乐</Link>
-        <Link href={night?'/friends/music':'/friends'} aria-current={friends?'page':undefined}>友链</Link></nav>
+        <Link href={night?'/friends/music':'/friends'} aria-current={friends?'page':undefined}>友链</Link>
+        {!night && <Theme />}
+      </nav>
     </header>
     <main>{children}</main>
   </div>
 }
-export function Heading({night=false,friends=false}:{night?:boolean,friends?:boolean}) {
+
+export function Heading({ night = false, friends = false }: ShellProps) {
   return <div className="mast">
     <div><small>{friends?'03　/　FRIENDS':night?'02　/　MUSIC':'01　/　JOURNAL'}</small><h1>{friends?'友链':night?'音乐':'博文'}</h1></div>
     {night ? <svg viewBox="0 0 320 96" aria-hidden="true">
@@ -24,9 +31,9 @@ export function Heading({night=false,friends=false}:{night?:boolean,friends?:boo
 }
 export function Rows({items}:{items:Entry[]}) {
   return <div>{items.map(p=><Link className="row" href={'/posts/'+p.id} key={p.id}>
-    <time>{p.date.replaceAll('-','.')}</time>
+    <time dateTime={p.date || undefined}>{p.date.replaceAll('-','.')}</time>
     <div><strong>{p.title}</strong>{p.description && <p>{p.description}</p>}</div>
-    <span>{p.category}</span><b>↗</b>
+    <span>{p.category}</span><b aria-hidden="true">↗</b>
   </Link>)}</div>
 }
 export function TrackLink({track:t}:{track:Track}) {

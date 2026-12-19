@@ -240,7 +240,7 @@ export default function CoverMotion(){
       wake()
     }
     function link(e:Event){
-      return e.target instanceof Element?e.target.closest<HTMLAnchorElement>('.scene a, .sheet nav a:not([aria-current])'):null
+      return e.target instanceof Element?e.target.closest<HTMLAnchorElement>('.scene a, .siteHeader nav a:not([aria-current])'):null
     }
     function move(e:PointerEvent){
       if(start||e.pointerType==='touch') return
@@ -270,7 +270,7 @@ export default function CoverMotion(){
       reveal=performance.now()
       canvas.style.pointerEvents='none'
       if(!reduced.matches){
-        document.querySelectorAll('.sheet header,.mast,.tools,.row,.record,section h2,article>.back,article>h1,.work').forEach((el,i)=>{
+        document.querySelectorAll('.siteHeader,.mast,.tools,.row,.record,section h2,article>.back,article>h1,.work').forEach((el,i)=>{
           if(i>12)return
           el.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],
             {duration:600,delay:Math.min(i,7)*48,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})

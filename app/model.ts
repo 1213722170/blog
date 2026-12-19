@@ -22,5 +22,7 @@ export type Track = {
   genre: string[]
 }
 export function asset(path: string) {
-  return path.startsWith('/') && !path.startsWith('//') ? (process.env.NEXT_PUBLIC_BASE_PATH || '') + path : path
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
+  if (!base || !path.startsWith('/') || path.startsWith('//')) return path
+  return path === base || path.startsWith(base + '/') ? path : base + path
 }

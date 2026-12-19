@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "test": "node --experimental-strip-types --test scripts/blog.test.mjs",
     "dev": "next dev -p 3101 --hostname 127.0.0.1",
     "studio": "node studio/server.mjs",
     "build": "next build && node scripts/prioritize-cover.mjs"
@@ -22,6 +23,7 @@
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
+    "@types/hast": "^3.0.4",
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
