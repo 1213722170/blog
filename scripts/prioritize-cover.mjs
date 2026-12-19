@@ -1,4 +1,21 @@
 import {readFile, writeFile} from 'node:fs/promises'
+import ts from 'typescript'
+
+// Inline only the standalone WebGL module. Keep the source shared with the
+// client-side navigation fallback, without waiting for the Next.js bundles.
+const source = await readFile(new URL('../app/portrait-runtime.ts', import.meta.url), 'utf8')
+const {outputText} = ts.transpileModule(source, {
+  compilerOptions: {target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, removeComments: true}
+})
+const portrait = `<script>
+  (function(exports){
+    document.currentScript.remove()
+    ${outputText.replace(/<\/script/gi, '<\\/script')}
+    window.startCoverPortrait = exports.default
+    const canvas = document.querySelector('canvas.portrait')
+    if (canvas) window.startCoverPortrait(canvas)
+  })({})
+</script>`
 
 // Next exports page-level preloads after the framework scripts. Keep the
 // generated URL (including basePath) and give the cover an earlier request slot.
@@ -12,7 +29,8 @@ if (!cover) {
   // The exported links work without hydration. Let the browser finish the
   // picture first, but cap the delay if a slow image holds up window.load.
   const chunks = []
-  const updated = head.replace(cover, '').replace('<link ', cover + '<link ')
+  const earlyHead = head.replace(cover, '').replace('<link ', cover + '<link ')
+  const updated = earlyHead
     .replace(/<script src="([^"]*\/_next\/static\/chunks\/[^"]+\.js)" async=""><\/script>/g,
       (_, src) => { chunks.push(src); return '' })
     .concat(`<script>
@@ -30,5 +48,7 @@ if (!cover) {
         window.addEventListener('load', load)
       })()
     </script>`)
-  if (chunks.length) await writeFile(file, updated + html.slice(head.length))
+  // Keep the portrait independent of the framework's script tag format.
+  const body = html.slice(head.length).replace('</main>', () => '</main>' + portrait)
+  await writeFile(file, (chunks.length ? updated : earlyHead) + body)
 }
